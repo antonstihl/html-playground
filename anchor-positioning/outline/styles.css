@@ -1,0 +1,36 @@
+:root {
+  color-scheme: dark;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 1rem;
+  anchor-name: --hovered-area;
+
+  >div {
+    background: bisque;
+    cursor: pointer;
+    color: black;
+    padding: 2rem;
+  }
+
+  >div:hover {
+    /* background: white; */
+    anchor-name: --hovered-area;
+  }
+}
+
+#outline {
+  position-anchor: --hovered-area;
+  position: absolute;
+  left: anchor(left);
+  top: anchor(top);
+  right: anchor(right);
+  bottom: anchor(bottom);
+  outline: 2px solid red;
+  pointer-events: none;
+  transition: left 0.3s, top 0.3s, right 0.3s, bottom 0.3s;
+  border-radius: 4px;
+  transition-timing-function: cubic-bezier(0.25, 0, 0.01, 1.227);
+}
